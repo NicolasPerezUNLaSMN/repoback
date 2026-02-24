@@ -1,0 +1,1 @@
+Se detectó que la lluvia en los últimos @@@tiempo@@@ minutos superó el límite de @@@limite@@@ milímetros establecido para esta alerta.

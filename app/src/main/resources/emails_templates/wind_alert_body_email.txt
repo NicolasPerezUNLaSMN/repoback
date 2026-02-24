@@ -1,0 +1,1 @@
+Se detectó que el viento en dirección @@@direccion@@@ superó los @@@velocidad@@@ km/h establecidos como límite para esta alerta.

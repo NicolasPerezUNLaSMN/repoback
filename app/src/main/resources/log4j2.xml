@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Configuration status="warn">
+	<Properties>
+		<Property name="basePath">../logs</Property>
+		<Property name="name">Fitba-logs</Property>
+		<Property name="LOG_PATTERN">[%-5level] %d{yyyy-MM-dd HH:mm:ss.SSS} [%t] %c{1} - %msg%n</Property>
+	</Properties>
+
+	<Appenders>
+	
+		<!-- Console Appender -->
+        <Console name="Console" target="SYSTEM_OUT" follow="true">
+            <PatternLayout pattern="${LOG_PATTERN}"/>
+        </Console>
+        
+        <!-- File appender -->
+		<RollingFile name="fileLogger"
+			fileName="${basePath}/${name}.log"
+			filePattern="${basePath}/${name}-%d{yyyy-MM-dd}-%i.log">
+			
+			<PatternLayout>
+				<pattern>${LOG_PATTERN}</pattern>
+			</PatternLayout>
+			<Policies>
+				<!-- new file each day -->
+				<TimeBasedTriggeringPolicy interval="1" modulate="true" />
+				<!-- Max 10MB each file -->
+				<SizeBasedTriggeringPolicy size="10MB" />
+			</Policies>
+			<!-- Max 10 files will be created everyday -->
+			<DefaultRolloverStrategy max="10">
+				<Delete basePath="${basePath}/" maxDepth="2">
+					<!-- Files will be deleted after 60 days -->
+	                <IfFileName glob="*.log" />
+	                <IfLastModified age="60d" />
+	            </Delete>
+            </DefaultRolloverStrategy>
+            
+		</RollingFile>
+
+		
+	</Appenders>
+	
+	<Loggers>
+		<Root level="info" additivity="false">
+			<appender-ref ref="fileLogger" />
+			<appender-ref ref="Console" />
+		</Root>
+	</Loggers>
+</Configuration>

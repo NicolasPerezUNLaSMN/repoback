@@ -1,0 +1,11 @@
+package com.unla.Fitba.repositories;
+
+import java.io.Serializable;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.stereotype.Repository;
+
+import com.unla.Fitba.entities.Variable;
+
+@Repository
+public interface IVariableRepository extends JpaRepository<Variable, Serializable> {
+}
